@@ -1,0 +1,147 @@
+
+<!DOCTYPE html>
+
+<head>
+
+    <link href="styleidiom.css" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <title>Planeta Idiomas</title>
+
+
+
+</head>
+
+<body>
+
+    <script>
+const palabras = [
+    "hermosa (español)",
+    "feliz cumpleaños (español)",
+    "bonica (catalán)",
+    "feliç aniversari (catalán)",
+    "beautiful (inglés)",
+    "happy birthday (inglés)",
+    "belle (francés)",
+    "joyeux anniversaire (francés)",
+    "linda (portugués)",
+    "feliz aniversário (portugués)",
+    "schön (alemán)",
+    "alles gute zum geburtstag (alemán)",
+    "bella (italiano)",
+    "buon compleanno (italiano)",
+    "красивая (ruso)",
+    "с днём рождения (ruso)",
+    "美しい (japonés)",
+    "お誕生日おめでとう (japonés)",
+    "جميلة (árabe)",
+    "عيد ميلاد سعيد (árabe)",
+    "piękna (polaco)",
+    "wszystkiego najlepszego z okazji urodzin (polaco)",
+    "hermosa (quechua)",
+    "kawsay punchayki kusiymi (quechua)",
+    "prachtig (neerlandés)",
+    "gelukkige verjaardag (neerlandés)",
+    "hermosa (mapudungun)",
+    "antü tripantu kvme (mapudungun)",
+    "krásná (checo)",
+    "všechno nejlepší k narozeninám (checo)",
+    "hermosa (guaraní)",
+    "ára pyahu vy’apavẽ (guaraní)",
+    "nam đẹp (vietnamita)",
+    "chúc mừng sinh nhật (vietnamita)",
+    "hermosa (nahuatl)",
+    "yancuic ilhuitl paquilistli (nahuatl)",
+    "hermosa (gallego)",
+    "feliz aniversario (gallego)",
+    "hermosa (euskera)",
+    "zorionak (euskera)",
+    "güzel (turco)",
+    "iyi ki doğdun (turco)",
+    "יפה (hebreo)",
+    "יום הולדת שמח (hebreo)",
+    "όμορφη (griego)",
+    "χρόνια πολλά (griego)",
+    "아름다운 (coreano)",
+    "생일 축하해요 (coreano)",
+    "vacker (sueco)",
+    "grattis på födelsedagen (sueco)",
+    "smuk (danés)",
+    "tillykke med fødselsdagen (danés)",
+    "kaunis (finlandés)",
+    "hyvää syntymäpäivää (finlandés)",
+    "सुंदर (hindi)",
+    "जन्मदिन मुबारक हो (hindi)",
+    "สวย (tailandés)",
+    "สุขสันต์วันเกิด (tailandés)",
+    "gyönyörű (húngaro)",
+    "boldog születésnapot (húngaro)",
+  
+
+  
+];
+
+function crearPalabra() {
+  const palabra = document.createElement("div");
+  palabra.className = "palabra";
+  palabra.textContent = palabras[Math.floor(Math.random() * palabras.length)];
+
+  // Posición horizontal aleatoria
+  palabra.style.left = Math.random() * 90 + "vw";
+
+  // Tamaño de fuente aleatorio
+  palabra.style.fontSize = (16 + Math.random() * 20) + "px";
+
+  document.body.appendChild(palabra);
+
+  // Eliminar palabra después de la animación
+  setTimeout(() => {
+    palabra.remove();
+  }, 6000);
+}
+
+// Crear palabras cada cierto tiempo
+setInterval(crearPalabra, 1000);
+</script>
+
+
+
+
+
+<!-- Div ZONA PISTA  invisible con puntito -->
+  <div class="zona-invisible2"></div>
+
+  <!-- Modal -->
+  <div class="modal2" id="miModal2">
+    <span class="cerrar2" id="cerrar2">&times;</span>
+    <img src="pizarra.png" alt="Imagen especial">
+  </div>
+
+  <script>
+    const zona2 = document.querySelector(".zona-invisible2");
+    const modal2 = document.getElementById("miModal2");
+    const cerrar2 = document.getElementById("cerrar2");
+
+    zona2.addEventListener("click", () => {
+      modal2.style.display = "flex";
+    });
+
+    cerrar2.addEventListener("click", () => {
+      modal2.style.display = "none";
+    });
+
+    modal2.addEventListener("click", (e) => {
+      if (e.target === modal2) {
+        modal2.style.display = "none";
+      }
+    });
+  </script>
+
+
+
+
+
+
+
+
+</body>
+

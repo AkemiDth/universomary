@@ -1,0 +1,219 @@
+
+<!DOCTYPE html>
+
+<head>
+
+    <link href="stylepel.css" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <title>Planeta Tierra de Osos</title>
+
+
+
+</head>
+
+<body>
+
+<script>
+let contador = 0;
+const maxEstrellas = 8;
+
+function crearEstrella() {
+  if (contador >= maxEstrellas) return;
+  contador++;
+
+  const estrella = document.createElement('div');
+  estrella.classList.add('estrella');
+
+  // Posición vertical aleatoria
+  const top = Math.random() * window.innerHeight * 0.5;
+  estrella.style.top = `${top}px`;
+
+  // Posición inicial a la derecha
+  estrella.style.right = `-10px`;
+
+  // Duración aleatoria
+  const duracion = 300 + Math.random() * 400;
+  estrella.style.animationDuration = `${duracion}ms`;
+
+  document.body.appendChild(estrella);
+
+  setTimeout(() => {
+    estrella.remove();
+  }, duracion);
+}
+
+// Esperar 5 segundos antes de empezar a crear estrellas
+setTimeout(() => {
+  for (let i = 0; i < maxEstrellas; i++) {
+    setTimeout(crearEstrella, i * 500); // cada estrella con pequeño retraso
+  }
+}, 15000); // 5000 ms = 5 segundos
+</script>
+
+
+<!-- 🌟 Contenedor del número 27 -->
+<div class="numero-estrellas" style="top: 55%; left: 60%">
+  <!-- Número 2 -->
+  <div class="estrela" style="top:0; left:0;"></div>
+  <div class="estrela" style="top:0; left:15px;"></div>
+  <div class="estrela" style="top:0; left:30px;"></div>
+  <div class="estrela" style="top:10px; left:30px;"></div>
+  <div class="estrela" style="top:20px; left:25px;"></div>
+  <div class="estrela" style="top:30px; left:15px;"></div>
+  <div class="estrela" style="top:40px; left:5px;"></div>
+  <div class="estrela" style="top:50px; left:0;"></div>
+  <div class="estrela" style="top:60px; left:0;"></div>
+  <div class="estrela" style="top:60px; left:15px;"></div>
+  <div class="estrela" style="top:60px; left:30px;"></div>
+
+  <!-- Número 7 -->
+  <div class="estrela" style="top:0; left:80px;"></div>
+  <div class="estrela" style="top:0; left:95px;"></div>
+  <div class="estrela" style="top:0; left:110px;"></div>
+  <div class="estrela" style="top:10px; left:110px;"></div>
+  <div class="estrela" style="top:20px; left:108px;"></div>
+  <div class="estrela" style="top:30px; left:106px;"></div>
+  <div class="estrela" style="top:40px; left:104px;"></div>
+  <div class="estrela" style="top:50px; left:102px;"></div>
+  <div class="estrela" style="top:60px; left:100px;"></div>
+</div>
+
+
+<!----------------------  Estrella 1 ---------------------------------->
+<div class="estrella-div1" id="estrella-div1"></div>
+
+<!-- 🌌 Modal -->
+<div class="modal-estrella1" id="modal-estrella1">
+  <span class="cerrar-estrella1" id="cerrar-estrella1">&times;</span>
+  <img src="grap1.png" alt="Imagen en el modal">
+</div>
+
+<script>
+  const estrellaDiv1 = document.getElementById("estrella-div1");
+  const modalEstrella1 = document.getElementById("modal-estrella1");
+  const cerrarEstrella1 = document.getElementById("cerrar-estrella1");
+
+  // Abrir modal al hacer clic en la estrella
+  estrellaDiv1.onclick = () => {
+    modalEstrella1.style.display = "flex";
+  };
+
+  // Cerrar modal con la X
+  cerrarEstrella1.onclick = () => {
+    modalEstrella1.style.display = "none";
+  };
+
+  // Cerrar modal clicando fuera de la imagen
+ window.addEventListener("click", (e) => {
+  if (e.target === modalEstrella1) {
+    modalEstrella1.style.display = "none";
+  }
+});
+</script>
+
+
+
+<!----------------------  Estrella 2 ---------------------------------->
+<div class="estrella-div2" id="estrella-div2"></div>
+
+<!-- 🌌 Modal -->
+<div class="modal-estrella2" id="modal-estrella2">
+  <span class="cerrar-estrella2" id="cerrar-estrella2">&times;</span>
+  <img src="grap2.png" alt="Imagen en el modal2">
+</div>
+
+<script>
+  const estrellaDiv2 = document.getElementById("estrella-div2");
+  const modalEstrella2 = document.getElementById("modal-estrella2");
+  const cerrarEstrella2 = document.getElementById("cerrar-estrella2");
+
+  // Abrir modal al hacer clic en la estrella
+  estrellaDiv2.onclick = () => {
+    modalEstrella2.style.display = "flex";
+  };
+
+  // Cerrar modal con la X
+  cerrarEstrella2.onclick = () => {
+    modalEstrella2.style.display = "none";
+  };
+
+  // Cerrar modal clicando fuera de la imagen
+  window.addEventListener("click", (e) => {
+  if (e.target === modalEstrella2) {
+    modalEstrella2.style.display = "none";
+  }
+});
+</script>
+
+
+<!----------------------  Estrella 3 ---------------------------------->
+<div class="estrella-div3" id="estrella-div3"></div>
+
+<!-- 🌌 Modal -->
+<div class="modal-estrella3" id="modal-estrella3">
+  <span class="cerrar-estrella3" id="cerrar-estrella3">&times;</span>
+  <img src="grap3.png" alt="Imagen en el modal3">
+</div>
+
+<script>
+  const estrellaDiv3 = document.getElementById("estrella-div3");
+  const modalEstrella3 = document.getElementById("modal-estrella3");
+  const cerrarEstrella3 = document.getElementById("cerrar-estrella3");
+
+  // Abrir modal al hacer clic en la estrella
+  estrellaDiv3.onclick = () => {
+    modalEstrella3.style.display = "flex";
+  };
+
+  // Cerrar modal con la X
+  cerrarEstrella3.onclick = () => {
+    modalEstrella3.style.display = "none";
+  };
+
+  // Cerrar modal clicando fuera de la imagen
+  window.addEventListener("click", (e) => {
+  if (e.target === modalEstrella3) {
+    modalEstrella3.style.display = "none";
+  }
+});
+</script>
+
+
+<!----------------------  Estrella 4 ---------------------------------->
+<div class="estrella-div4" id="estrella-div4"></div>
+
+<!-- 🌌 Modal -->
+<div class="modal-estrella4" id="modal-estrella4">
+  <span class="cerrar-estrella4" id="cerrar-estrella4">&times;</span>
+  <img src="grap4.png" alt="Imagen en el modal4">
+</div>
+
+<script>
+  const estrellaDiv4 = document.getElementById("estrella-div4");
+  const modalEstrella4 = document.getElementById("modal-estrella4");
+  const cerrarEstrella4 = document.getElementById("cerrar-estrella4");
+
+  // Abrir modal al hacer clic en la estrella
+  estrellaDiv4.onclick = () => {
+    modalEstrella4.style.display = "flex";
+  };
+
+  // Cerrar modal con la X
+  cerrarEstrella4.onclick = () => {
+    modalEstrella4.style.display = "none";
+  };
+
+  // Cerrar modal clicando fuera de la imagen
+  window.addEventListener("click", (e) => {
+  if (e.target === modalEstrella4) {
+    modalEstrella4.style.display = "none";
+  }
+});
+</script>
+
+
+
+
+
+
+</body>

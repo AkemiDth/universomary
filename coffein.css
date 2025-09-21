@@ -1,0 +1,231 @@
+
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("coffe.png") no-repeat center center fixed;
+  background-size: cover;
+  overflow: hidden;
+}
+/* imagen exterior (transparente) */
+.imagen-transparente {
+  position: absolute;
+  top: 10%;
+  left: 30%;
+  width: 30%;
+  height: auto;
+  z-index: 0;
+}
+.imagen-transparente img {
+  width: 100%;
+  height: auto;
+  opacity: 0.8;
+}
+
+/* área clicable */
+.gif-box {
+  position: absolute;
+  top: 65%;
+  left: 45%;
+  width: 80px;
+  height: 80px;
+  background: rgba(255,255,255,0.04);
+  cursor: pointer;
+  border-radius: 8px;
+  z-index: 5;
+}
+
+/* modal fondo */
+.gif-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+  z-index: 2000;
+}
+
+/* cerrar */
+.cerrar {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  z-index: 2100;
+}
+
+/* contenedor interior del modal: centro y referencia para cafeteras y lluvia */
+.modal-inner {
+  position: relative;
+  width: min(900px, 92%);
+  height: min(600px, 82vh);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2050;
+}
+
+/* Lluvia de granos: ocupa todo el modal-inner */
+.cafe-lluvia {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  overflow: hidden;
+  z-index: 100; /* detrás de cafeteras y gif */
+  pointer-events: none;
+}
+
+/* Grano: animación de 'top' dentro del contenedor */
+.grano-cafe {
+  position: absolute;
+  top: -40px;
+  width: 18px; height: 12px;
+  background: #4b2e2e;
+  border-radius: 50% / 50%;
+  box-shadow: inset -3px 0 #2a1414;
+  transform-origin: center;
+  animation-name: caer;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes caer {
+  from { top: -50px; transform: rotate(0deg); opacity: 1; }
+  to   { top: calc(100% + 60px); transform: rotate(360deg); opacity: 0.75; }
+}
+
+/* Cafeteras */
+.escena-cafe {
+  position: absolute;
+  bottom: 6%;
+  width: 140px;
+  height: 220px;
+  z-index: 150;
+  pointer-events: none;
+}
+.escena-cafe.izquierda { left: 2%; }
+.escena-cafe.derecha { right: 2%; }
+
+.cafetera-cafe { position: absolute; top: 0; left: 50%; transform: translateX(-50%); }
+
+/* chorrito */
+.chorrito-cafe {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 0;
+  background: linear-gradient(#5a342e,#3a1f1b);
+  border-radius: 4px;
+  animation: servir-cafe 5s infinite;
+  z-index: 151;
+}
+
+@keyframes servir-cafe {
+  0%   { height: 0; opacity: 0; }
+  15%  { height: 60px; opacity: 1; }
+  60%  { height: 60px; opacity: 1; }
+  100% { height: 0; opacity: 0; }
+}
+
+/* taza */
+.taza-cafe {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 86px;
+  height: 48px;
+  border: 3px solid rgba(255,255,255,0.95);
+  border-radius: 0 0 40px 40px;
+  overflow: hidden;
+  background: rgba(255,255,255,0.02);
+  z-index: 152;
+}
+
+/* líquido que sube/baja dentro de la taza */
+.cafe-liquido {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 0;
+  background: linear-gradient(#4b2e2e,#3a1f1b);
+  animation: llenar-cafe 5s infinite;
+}
+
+@keyframes llenar-cafe {
+  0%   { height: 0; }
+  30%  { height: 0; }
+  60%  { height: 38px; }
+  100% { height: 0; }
+}
+
+/* humo de taza (opcional) */
+.humo-cafe {
+  position: absolute;
+  bottom: 48px;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255,255,255,0.65);
+  border-radius: 50%;
+  opacity: 0;
+  animation: humo-cafe 4s infinite;
+  transform-origin: center;
+  z-index: 310;
+}
+.humo-cafe:nth-of-type(2) { animation-delay: 1s; left: 38%; }
+.humo-cafe:nth-of-type(3) { animation-delay: 2s; left: 62%; }
+
+@keyframes humo-cafe {
+  0%   { transform: scale(0.5) translateY(0); opacity: 0.6; }
+  50%  { transform: scale(1) translateY(-60px); opacity: 0.35; }
+  100% { transform: scale(1.5) translateY(-120px); opacity: 0; }
+}
+
+/* GIF en primer plano */
+.modal-gif {
+  position: relative;
+  z-index: 300;
+  max-width: 60%;
+  max-height: 86vh;
+  border-radius: 12px;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.6);
+  display: block;
+}
+
+/* Humo fondo independiente */
+.humo-fondo {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 10; /* detrás del modal y GIF */
+}
+
+.humo {
+  position: absolute;
+  bottom: -40px;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(rgba(255,255,255,0.2), rgba(255,255,255,0));
+  border-radius: 50%;
+  opacity: 0.5;
+  animation-name: subir;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+@keyframes subir {
+  from { transform: translateY(0) scale(0.5); opacity: 0.5; }
+  to   { transform: translateY(-110vh) scale(1.5); opacity: 0; }
+}

@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+
+<head>
+
+    <link href="stylesol.css" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <title>Regalo</title>
+
+
+
+</head>
+
+<body>
+
+ <!-- El Sol (cuando se hace click aparece la caja mágica) -->
+<div id="sol"></div>
+
+<!-- Modal con la caja -->
+<div class="modal-sol" id="modalSol">
+  <div class="cofre">
+    <p class="mensaje">Escribe la palabra mágica para abrir el cofre ✨</p>
+    <input type="text" id="claveInput" placeholder="Escribe aquí...">
+    <button id="btnDesbloquear">Desbloquear</button>
+    <p id="errorMsg" class="error"></p>
+  </div>
+</div>
+
+<!-- Carta escondida -->
+<div class="carta" id="carta">
+  <div class="contenido-carta">
+    <h2>💌 Feliz Cumpleaños Mary💌</h2>
+    <p>
+      Maryyyyy,
+      <br> 
+      <br>Feliiiz Cumpleaaaañoooos,
+      <br>
+      <br>Te gustó el recorrido interplanetario? fue totalmente inspirado en tí y tus gustos,
+      <br>disfruté cada segundo mientras lo hacía. 
+      <br>
+      <br>Quiero desearte un muy feliz cumpleaños, espero que la pases genial y sea un día maravilloso,
+      <br>sin importar a qué hora leas esto. Admiro quién eres y tu fuerza interior, eres una mujer luchadora
+      <br>y esforzada, espero que todas tus metas se cumplan y los anhelos de tu corazón. 
+      <br>Siempre he sabido que estás destinada a cosas grandes
+      <br>y espero que todos tus deseos se vuelvan hechos, recuerda que te mereces todo lo bueno
+      <br>que te llegue en este año y en los venideros. Disfruta tu día entre seres queridos y sonrisas,
+      <br>nunca permitas que otros apaguen tu sonrisa y ese brillo cálido interno que te caracteriza.
+      <br>
+      <br>
+      <br>Te deseo lo mejor siempre,
+      <br>Akemi
+    </p>
+    <button id="cerrarCarta">Cerrar</button>
+  </div>
+</div>
+
+<script>
+
+const sol = document.getElementById("sol");
+const modalSol = document.getElementById("modalSol");
+const carta = document.getElementById("carta");
+const btnDesbloquear = document.getElementById("btnDesbloquear");
+const claveInput = document.getElementById("claveInput");
+const errorMsg = document.getElementById("errorMsg");
+const cerrarCarta = document.getElementById("cerrarCarta");
+
+// Abrir modal al hacer click en el sol
+sol.addEventListener("click", () => {
+  modalSol.style.display = "flex";
+});
+
+// Verificar contraseña
+btnDesbloquear.addEventListener("click", () => {
+  if (claveInput.value.trim().toLowerCase() === "beauté") {
+    modalSol.style.display = "none";
+    carta.style.display = "flex";
+  } else {
+    errorMsg.textContent = "❌ Nonono, haz el recorrido primero, vuelve con las pistas...";
+    claveInput.value = "";
+  }
+});
+
+// Cerrar carta
+cerrarCarta.addEventListener("click", () => {
+  carta.style.display = "none";
+});
+
+</script>
+
+
+
+
+
+
+
+
+</body>

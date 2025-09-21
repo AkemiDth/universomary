@@ -1,0 +1,146 @@
+
+
+<!DOCTYPE html>
+
+<head>
+
+    <link href="coffein.css" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <title>Planeta Coffee</title>
+
+
+
+</head>
+
+<!-- Imagen externa (transparente) -->
+<div class="imagen-transparente">
+  <img src="nube3.png" alt="Fondo transparente">
+</div>
+
+<!-- Área clicable -->
+<div class="gif-box" title="Abrir"></div>
+
+<!-- Modal -->
+<div class="gif-modal" id="gifModal">
+  <span class="cerrar" id="cerrar">&times;</span>
+
+  <div class="modal-inner">
+    <!-- Lluvia de granos (fondo dentro del modal) -->
+    <div class="cafe-lluvia" id="cafeLluvia"></div>
+
+    <!-- Cafetera izquierda (fondo) -->
+    <div class="escena-cafe izquierda" aria-hidden="true">
+      <svg class="cafetera-cafe" width="100" height="140" viewBox="0 0 120 160" aria-hidden="true">
+        <polygon points="40,0 80,0 100,50 20,50" fill="#666"/>
+        <polygon points="20,50 100,50 90,120 30,120" fill="#888"/>
+        <polygon points="30,120 90,120 70,160 50,160" fill="#555"/>
+        <rect x="95" y="50" width="15" height="40" fill="#444"/>
+      </svg>
+      <div class="chorrito-cafe"></div>
+      <div class="taza-cafe">
+        <div class="cafe-liquido"></div>
+        <span class="humo-cafe"></span>
+        <span class="humo-cafe"></span>
+        <span class="humo-cafe"></span>
+      </div>
+    </div>
+
+    <!-- Imagen principal (en primer plano) -->
+    <img src="coffee.jpg" alt="Contenido" class="modal-gif">
+
+    <!-- Cafetera derecha (fondo) -->
+    <div class="escena-cafe derecha" aria-hidden="true">
+      <svg class="cafetera-cafe" width="100" height="140" viewBox="0 0 120 160" aria-hidden="true">
+        <polygon points="40,0 80,0 100,50 20,50" fill="#666"/>
+        <polygon points="20,50 100,50 90,120 30,120" fill="#888"/>
+        <polygon points="30,120 90,120 70,160 50,160" fill="#555"/>
+        <rect x="95" y="50" width="15" height="40" fill="#444"/>
+      </svg>
+      <div class="chorrito-cafe"></div>
+      <div class="taza-cafe">
+        <div class="cafe-liquido"></div>
+        <span class="humo-cafe"></span>
+        <span class="humo-cafe"></span>
+        <span class="humo-cafe"></span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Humo subiendo desde abajo de la pantalla (fondo independiente) -->
+<div class="humo-fondo" id="humoFondo"></div>
+
+
+
+
+<!-- JavaScript -->
+<script>
+  // referencias modal
+  const box = document.querySelector(".gif-box");
+  const modal = document.getElementById("gifModal");
+  const cerrar = document.getElementById("cerrar");
+  const lluvia = document.getElementById("cafeLluvia");
+
+  let intervalo;
+
+  // crear grano dentro del modal
+  function crearGrano() {
+    const grano = document.createElement("div");
+    grano.classList.add("grano-cafe");
+    grano.style.left = Math.random() * 100 + "%";
+    const dur = 3 + Math.random() * 3;
+    grano.style.animationDuration = dur + "s";
+    grano.style.transform = "rotate(" + (Math.random()*360) + "deg)";
+    lluvia.appendChild(grano);
+    setTimeout(() => {
+      if (grano.parentNode) grano.parentNode.removeChild(grano);
+    }, (dur + 0.5) * 1000);
+  }
+
+  // abrir modal
+  box.addEventListener("click", () => {
+    modal.style.display = "flex";
+    intervalo = setInterval(crearGrano, 250);
+  });
+
+  // cerrar modal
+  function cerrarModal() {
+    modal.style.display = "none";
+    clearInterval(intervalo);
+    lluvia.innerHTML = "";
+  }
+
+  cerrar.addEventListener("click", cerrarModal);
+  modal.addEventListener("click", (e) => {
+    if (e.target === modal) cerrarModal();
+  });
+  window.addEventListener("keydown", (e) => {
+    if (modal.style.display === "flex" && e.key === "Escape") cerrarModal();
+  });
+
+  // --- Humo subiendo desde abajo ---
+  const humoFondo = document.getElementById("humoFondo");
+
+  function crearHumo() {
+    const h = document.createElement("div");
+    h.classList.add("humo");
+    h.style.left = Math.random() * 100 + "%";
+    const dur = 4 + Math.random() * 4;
+    h.style.animationDuration = dur + "s";
+    const scale = 0.5 + Math.random() * 0.8;
+    h.style.transform = `scale(${scale})`;
+    humoFondo.appendChild(h);
+    setTimeout(() => {
+      if (h.parentNode) h.parentNode.removeChild(h);
+    }, dur * 1000);
+  }
+
+  setInterval(crearHumo, 300);
+</script>
+
+
+
+
+
+
+</body>

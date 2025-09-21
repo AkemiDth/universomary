@@ -1,0 +1,198 @@
+
+<!DOCTYPE html>
+
+<head>
+
+    <link href="stylemus.css" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <title>Planeta Música</title>
+
+
+
+</head>
+
+<body>
+
+    <!-- Div LIBRO CENTRAL DE PARTITURAS invisible con puntito -->
+  <div class="zona-invisible"></div>
+
+  <!-- Modal -->
+  <div class="modal" id="miModal">
+    <span class="cerrar" id="cerrar">&times;</span>
+    <img src="partitura1.png" alt="Imagen especial">
+  </div>
+
+  <script>
+    const zona = document.querySelector(".zona-invisible");
+    const modal = document.getElementById("miModal");
+    const cerrar = document.getElementById("cerrar");
+
+    zona.addEventListener("click", () => {
+      modal.style.display = "flex";
+    });
+
+    cerrar.addEventListener("click", () => {
+      modal.style.display = "none";
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+      }
+    });
+  </script>
+
+
+
+
+<!-- 🎶 Contenedor de notas -->
+<div id="contenedor-player"></div>
+
+<!-- 🎶 Modal del reproductor -->
+<div class="player-modal" id="playerModal">
+  <div class="player-box" id="playerBox">
+    <span class="close-btn" id="closePlayer">&times;</span>
+    <img id="coverPlayer" src="" alt="cover">
+    <div class="controls">
+      <button id="backBtn">⏮</button>
+      <button id="playBtn">⏯</button>
+      <button id="forwardBtn">⏭</button>
+    </div>
+    <input type="range" id="progressBar" value="0" step="1">
+  </div>
+</div>
+
+<!-- 🎶 Audio -->
+<audio id="audioPlayer"></audio>
+
+
+
+<script>
+/* 🎶 Notas y canciones */
+const notasMusicales = ["♪", "♫", "♩", "♬", "♪", "♫", "♩", "♬", "♪", "♫"];
+const canciones = [
+  {src:"cancion1.mp3", cover:"cover1.jpg"},
+  {src:"cancion2.mp3", cover:"cover2.jpg"},
+  {src:"cancion3.mp3", cover:"cover3.jpg"},
+  {src:"cancion4.mp3", cover:"cover4.jpeg"},
+  {src:"cancion5.mp3", cover:"cover5.jpg"},
+  {src:"cancion6.mp3", cover:"cover6.jpg"},
+  {src:"cancion7.mp3", cover:"cover7.jpg"},
+  {src:"cancion8.mp3", cover:"cover8.jpg"},
+  {src:"cancion9.mp3", cover:"cover9.jpg"},
+  {src:"cancion10.mp3", cover:"cover10.png"}
+];
+
+const contenedor = document.getElementById("contenedor-player");
+const audio = document.getElementById("audioPlayer");
+const playerModal = document.getElementById("playerModal");
+const cover = document.getElementById("coverPlayer");
+const playBtn = document.getElementById("playBtn");
+const backBtn = document.getElementById("backBtn");
+const forwardBtn = document.getElementById("forwardBtn");
+const progress = document.getElementById("progressBar");
+const closeBtn = document.getElementById("closePlayer");
+
+/* Crear 10 notas en posiciones aleatorias */
+for (let i = 0; i < 10; i++) {
+  const nota = document.createElement("div");
+  nota.classList.add("nota-player");
+  nota.innerText = notasMusicales[i % notasMusicales.length];
+
+  nota.style.top = Math.random() * 80 + "vh";
+  nota.style.left = Math.random() * 90 + "vw";
+  nota.style.fontSize = 25 + Math.random() * 25 + "px";
+
+  const songData = canciones[i];
+  nota.dataset.song = songData.src;
+  nota.dataset.cover = songData.cover;
+
+  nota.addEventListener("click", () => {
+    audio.src = nota.dataset.song;
+    cover.src = nota.dataset.cover;
+    playerModal.style.display = "flex";
+    audio.play();
+    playBtn.textContent = "⏸";
+  });
+
+  contenedor.appendChild(nota);
+}
+
+/* Controles */
+playBtn.addEventListener("click", () => {
+  if (audio.paused) {
+    audio.play();
+    playBtn.textContent = "⏸";
+  } else {
+    audio.pause();
+    playBtn.textContent = "▶️";
+  }
+});
+backBtn.addEventListener("click", () => { audio.currentTime -= 5; });
+forwardBtn.addEventListener("click", () => { audio.currentTime += 5; });
+
+audio.addEventListener("timeupdate", () => {
+  progress.max = audio.duration;
+  progress.value = audio.currentTime;
+});
+progress.addEventListener("input", () => {
+  audio.currentTime = progress.value;
+});
+
+/* Cerrar modal */
+closeBtn.addEventListener("click", () => {
+  playerModal.style.display = "none";
+  audio.pause();
+});
+playerModal.addEventListener("click", (e) => {
+  if (e.target === playerModal) {
+    playerModal.style.display = "none";
+    audio.pause();
+  }
+});
+</script>
+
+
+
+
+<!-- 🎶 Contenedor para las notas del fondo -->
+<div id="notas-fondo"></div>
+
+
+
+<script>
+const notasMusicales1 = ["♪", "♫", "♩", "♬"];
+const contenedorFondo = document.getElementById("notas-fondo");
+
+function crearNotaFondo() {
+  const nota = document.createElement("div");
+  nota.classList.add("nota-fondo");
+  nota.innerText = notasMusicales[Math.floor(Math.random() * notasMusicales.length)];
+
+  // posición aleatoria en el ancho de la pantalla
+  nota.style.left = Math.random() * 100 + "vw";
+
+  // tamaño aleatorio
+  nota.style.fontSize = 15 + Math.random() * 25 + "px";
+
+  // duración de la animación aleatoria
+  nota.style.animationDuration = 6 + Math.random() * 6 + "s";
+
+  contenedorFondo.appendChild(nota);
+
+  // eliminar después de terminar animación
+  setTimeout(() => {
+    nota.remove();
+  }, 12000);
+}
+
+// crear notas cada 500ms
+setInterval(crearNotaFondo, 500);
+</script>
+
+
+
+
+
+
+</body>

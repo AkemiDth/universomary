@@ -1,0 +1,244 @@
+
+body {
+  margin: 0;
+  height: 100vh;
+  background: url("fondmus.png") no-repeat center center fixed;
+  background-size: cover;
+  overflow: hidden;
+}
+
+.nota {
+      position: absolute;
+      color: white;
+      opacity: 0.8;
+      animation: flotar 6s linear forwards, balanceo 2s ease-in-out infinite alternate;
+    }
+
+    /* Movimiento hacia arriba (con top) */
+    @keyframes flotar {
+      0% {
+        top: 100vh; /* desde abajo */
+        opacity: 1;
+      }
+      100% {
+        top: -10vh; /* hasta arriba fuera de pantalla */
+        opacity: 0;
+      }
+    }
+
+    /* Oscilación lateral */
+    @keyframes balanceo {
+      0% {
+        transform: translateX(0);
+      }
+      100% {
+        transform: translateX(20px);
+      }
+    }
+ 
+
+
+ /* 🎵 Notas interactivas */
+.nota-player {
+  position: absolute;
+  font-size: 60px;
+  color: rgb(0, 0, 0);
+  cursor: pointer;
+  animation: subeybaja 3s ease-in-out infinite alternate;
+  user-select: none;
+  transition: transform 0.3s, color 0.3s, text-shadow 0.3s;
+  text-shadow: 0 0 10px #4e46be, 0 0 20px #3244eb;
+}
+.nota-player:hover {
+  transform: scale(1.4);
+  color: #ffcc00;
+  text-shadow: 0 0 15px #ffcc00;
+}
+@keyframes subeybaja {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(20px); }
+}
+
+/* 🎶 Modal */
+.player-modal {
+  display: none;
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+}
+
+/* 🎶 Caja del reproductor */
+.player-box {
+  background: rgba(20,20,20,0.95);
+  color: white;
+  border-radius: 15px;
+  padding: 20px;
+  width: 320px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+.player-box img {
+  width: 100%;
+  max-height: 200px;
+  border-radius: 10px;
+  object-fit: cover; /* aquí puedes poner GIF también */
+  margin-bottom: 15px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-around;
+  margin-bottom: 10px;
+}
+
+.controls button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+#progressBar {
+  width: 100%;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 28px;
+  cursor: pointer;
+  color: white;
+}
+
+
+/* Contenedor a pantalla completa */
+#notas-fondo {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none; /* no bloquea clics */
+  overflow: hidden;
+  z-index: 0; /* fondo detrás de todo */
+}
+
+/* Estilo base de cada nota */
+.nota-fondo {
+  position: absolute;
+  bottom: -50px; /* empieza fuera de la pantalla */
+  font-size: 20px;
+  color: rgba(255, 255, 255, 0.7);
+  opacity: 0.8;
+  animation: subirNota 8s linear forwards;
+}
+
+/* Animación: subir y desvanecer */
+@keyframes subirNota {
+  0% {
+    transform: translateY(0);
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(-110vh);
+    opacity: 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* LIBRO CENTRAL DE PARTITURAS LEER */
+
+.zona-invisible {
+  position: absolute;
+  top: 49%;   /* posición vertical */
+  left: 40%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+ /* Modal oculto por defecto */
+    .modal {
+      display: none; /* 🔥 importante: empieza oculto */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8); /* fondo oscuro */
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+    }
+
+
+     @keyframes brillar {
+      from {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.6;
+        box-shadow: 0 0 5px 2px rgb(83, 138, 240);
+      }
+      to {
+        transform: translate(-50%, -50%) scale(1.4);
+        opacity: 1;
+        box-shadow: 0 0 20px 6px rgb(83, 138, 240);
+      }
+    }
+
+    /* Puntito brillante */
+    .zona-invisible::after {
+      content: "";
+      position: absolute;
+      top: 45%;
+      left: 64%;
+      width: 15px;
+      height: 15px;
+      background: radial-gradient(circle, rgb(83, 138, 240), rgb(83, 138, 240));
+      border-radius: 70%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px 4px rgb(83, 138, 240);
+      animation: brillar 1.5s infinite alternate;
+    }

@@ -1,0 +1,803 @@
+
+
+body {
+      margin: 0;
+      height: 100vh;
+      background: url("fondlectura.png") no-repeat center center fixed;
+      background-size: cover;
+    }
+
+/*------------------------------ LIBRO CENTRAL LIBRO ---------------------- */
+.zona-invisible {
+  position: absolute;
+  top: 55%;   /* posición vertical */
+  left: 64%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+ /* Modal oculto por defecto */
+    .modal {
+      display: none; /* 🔥 importante: empieza oculto */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8); /* fondo oscuro */
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .modal img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      
+    }
+
+    .cerrar {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+    }
+
+
+     @keyframes brillar {
+      from {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.6;
+        box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+      }
+      to {
+        transform: translate(-50%, -50%) scale(1.4);
+        opacity: 1;
+        box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+      }
+    }
+
+    /* Puntito brillante */
+    .zona-invisible::after {
+      content: "";
+      position: absolute;
+      top: 45%;
+      left: 64%;
+      width: 4px;
+      height: 4px;
+      background: radial-gradient(circle, white, rgba(255,255,255,0));
+      border-radius: 30%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+      animation: brillar 1.5s infinite alternate;
+    }
+
+
+
+    /* ----------------------------LIBRO 1 ESTANTERIA--------------------- */
+
+    .zona-invisible1 {
+  position: absolute;
+  top: 25%;   /* posición vertical */
+  left: 5%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+ /* Modal oculto por defecto */
+    .modal1 {
+      display: none; /* 🔥 importante: empieza oculto */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8); /* fondo oscuro */
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .modal1 img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 10px;
+      
+    }
+
+    .cerrar1 {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+    }
+
+
+     @keyframes brillar {
+      from {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.6;
+        box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+      }
+      to {
+        transform: translate(-50%, -50%) scale(1.4);
+        opacity: 1;
+        box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+      }
+    }
+
+    /* Puntito brillante */
+    .zona-invisible1::after {
+      content: "";
+      position: absolute;
+      top: 45%;
+      left: 64%;
+      width: 4px;
+      height: 4px;
+      background: radial-gradient(circle, white, rgba(255,255,255,0));
+      border-radius: 30%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+      animation: brillar 1.5s infinite alternate;
+    }
+
+
+/* ----------------------------LIBRO 2 ESTANTERIA--------------------- */
+
+    .zona-invisible2 {
+  position: absolute;
+  top: 25%;   /* posición vertical */
+  left: 15%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+ /* Modal oculto por defecto */
+    .modal2 {
+      display: none; /* 🔥 importante: empieza oculto */
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.8); /* fondo oscuro */
+      justify-content: center;
+      align-items: center;
+      z-index: 5;
+    }
+
+    .modal2 img {
+      max-width: 85%;
+      max-height: 85%;
+      border-radius: 10px;
+      
+    }
+
+    .cerrar2 {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      user-select: none;
+    }
+
+
+     @keyframes brillar {
+      from {
+        transform: translate(-50%, -50%) scale(0.9);
+        opacity: 0.6;
+        box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+      }
+      to {
+        transform: translate(-50%, -50%) scale(1.4);
+        opacity: 1;
+        box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+      }
+    }
+
+    /* Puntito brillante */
+    .zona-invisible2::after {
+      content: "";
+      position: absolute;
+      top: 45%;
+      left: 64%;
+      width: 4px;
+      height: 4px;
+      background: radial-gradient(circle, white, rgba(255,255,255,0));
+      border-radius: 30%;
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+      animation: brillar 1.5s infinite alternate;
+    }
+
+
+    /* ----------------------------LIBRO 3 ESTANTERIA--------------------- */
+
+.zona-invisible3 {
+  position: absolute;
+  top: 50%;   /* posición vertical */
+  left: 5%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+/* Modal oculto por defecto */
+.modal3 {
+  display: none; /* 🔥 importante: empieza oculto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.modal3 img {
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 10px;
+  
+}
+
+.cerrar3 {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+@keyframes brillar3 {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+  }
+}
+
+/* Puntito brillante */
+.zona-invisible3::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 64%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, white, rgba(255,255,255,0));
+  border-radius: 30%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+  animation: brillar3 1.5s infinite alternate;
+}
+
+/* ----------------------------LIBRO 4 ESTANTERIA--------------------- */
+
+.zona-invisible4 {
+  position: absolute;
+  top: 44%;   /* posición vertical */
+  left: 15%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+/* Modal oculto por defecto */
+.modal4 {
+  display: none; /* 🔥 importante: empieza oculto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.modal4 img {
+  max-width: 85%;
+  max-height: 85%;
+  border-radius: 10px;
+  
+}
+
+.cerrar4 {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+@keyframes brillar4 {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+  }
+}
+
+/* Puntito brillante */
+.zona-invisible4::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 64%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, white, rgba(255,255,255,0));
+  border-radius: 30%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+  animation: brillar4 1.5s infinite alternate;
+}
+
+/* ----------------------------LIBRO 5 ESTANTERIA--------------------- */
+
+.zona-invisible5 {
+  position: absolute;
+  top: 70%;   /* posición vertical */
+  left: 5%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+/* Modal oculto por defecto */
+.modal5 {
+  display: none; /* 🔥 importante: empieza oculto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.modal5 img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  
+}
+
+.cerrar5 {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+@keyframes brillar5 {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+  }
+}
+
+/* Puntito brillante */
+.zona-invisible5::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 64%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, white, rgba(255,255,255,0));
+  border-radius: 30%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+  animation: brillar5 1.5s infinite alternate;
+}
+
+/* ----------------------------LIBRO 6 ESTANTERIA--------------------- */
+
+.zona-invisible6 {
+  position: absolute;
+  top: 60%;   /* posición vertical */
+  left: 15%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+/* Modal oculto por defecto */
+.modal6 {
+  display: none; /* 🔥 importante: empieza oculto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.modal6 img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  
+}
+
+.cerrar6 {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+@keyframes brillar6 {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+  }
+}
+
+/* Puntito brillante */
+.zona-invisible6::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 64%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, white, rgba(255,255,255,0));
+  border-radius: 30%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+  animation: brillar6 1.5s infinite alternate;
+}
+
+/* ----------------------------LIBRO 7 ESTANTERIA--------------------- */
+
+.zona-invisible7 {
+  position: absolute;
+  top: 10%;   /* posición vertical */
+  left: 67%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+/* Modal oculto por defecto */
+.modal7 {
+  display: none; /* 🔥 importante: empieza oculto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.modal7 img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  
+}
+
+.cerrar7 {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+@keyframes brillar7 {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+  }
+}
+
+/* Puntito brillante */
+.zona-invisible7::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 64%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, white, rgba(255,255,255,0));
+  border-radius: 30%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+  animation: brillar7 1.5s infinite alternate;
+}
+
+/* ----------------------------LIBRO 8 ESTANTERIA--------------------- */
+
+.zona-invisible8 {
+  position: absolute;
+  top: 25%;   /* posición vertical */
+  left: 67%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+/* Modal oculto por defecto */
+.modal8 {
+  display: none; /* 🔥 importante: empieza oculto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.modal8 img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+  
+}
+
+.cerrar8 {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+@keyframes brillar8 {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+  }
+}
+
+/* Puntito brillante */
+.zona-invisible8::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 64%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, white, rgba(255,255,255,0));
+  border-radius: 30%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+  animation: brillar8 1.5s infinite alternate;
+}
+
+/* ----------------------------LIBRO 9 ESTANTERIA--------------------- */
+
+.zona-invisible9 {
+  position: absolute;
+  top: 40%;   /* posición vertical */
+  left: 67%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+/* Modal oculto por defecto */
+.modal9 {
+  display: none; /* 🔥 importante: empieza oculto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.modal9 img {
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  
+}
+
+.cerrar9 {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+@keyframes brillar9 {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+  }
+}
+
+/* Puntito brillante */
+.zona-invisible9::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 64%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, white, rgba(255,255,255,0));
+  border-radius: 30%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+  animation: brillar9 1.5s infinite alternate;
+}
+
+/* ----------------------------LIBRO 10 ESTANTERIA--------------------- */
+
+.zona-invisible10 {
+  position: absolute;
+  top: 25%;   /* posición vertical */
+  left: 85%;  /* posición horizontal */
+  width: 80px; /* ancho del área clicable */
+  height: 65px; /* alto del área clicable */
+  background-color: transparent; /* invisible */
+  cursor: pointer;
+}
+
+/* Modal oculto por defecto */
+.modal10 {
+  display: none; /* 🔥 importante: empieza oculto */
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8); /* fondo oscuro */
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.modal10 img {
+  max-width: 80%;
+  max-height: 80%;
+  border-radius: 10px;
+  
+}
+
+.cerrar10 {
+  position: absolute;
+  top: 20px;
+  right: 30px;
+  font-size: 40px;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+
+
+@keyframes brillar10 {
+  from {
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0.6;
+    box-shadow: 0 0 5px 2px rgba(255,255,255,0.6);
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1.4);
+    opacity: 1;
+    box-shadow: 0 0 20px 6px rgba(255,255,255,1);
+  }
+}
+
+/* Puntito brillante */
+.zona-invisible10::after {
+  content: "";
+  position: absolute;
+  top: 45%;
+  left: 64%;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(circle, white, rgba(255,255,255,0));
+  border-radius: 30%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 10px 4px rgba(255,255,255,0.8);
+  animation: brillar10 1.5s infinite alternate;
+}

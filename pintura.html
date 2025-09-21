@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+
+<head>
+
+    <link href="stylepint.css" rel="stylesheet" type="text/css">
+    <meta charset="UTF-8">
+    <title>Planeta Pintura</title>
+
+
+
+</head>
+
+<body>
+
+ <!-- 🔹 Puntito -->
+  <div class="punto-brillante" id="abrirModal"></div>
+
+  <!-- 🔹 Modal -->
+  <div class="modal" id="miModal">
+    <div class="modal-content">
+      <span class="cerrar" id="cerrar">&times;</span>
+      <video autoplay loop muted>
+        <source src="nocheestrellada.mp4" type="video/mp4">
+        Tu navegador no soporta video.
+      </video>
+    </div>
+  </div>
+
+  <script>
+    const abrir = document.getElementById("abrirModal");
+    const modal = document.getElementById("miModal");
+    const cerrar = document.getElementById("cerrar");
+    const video = modal.querySelector("video");
+
+    abrir.addEventListener("click", () => {
+      modal.style.display = "flex";
+      video.play(); // asegura que se inicie
+    });
+
+    cerrar.addEventListener("click", () => {
+      modal.style.display = "none";
+      video.pause(); // pausa cuando se cierra
+    });
+
+    modal.addEventListener("click", (e) => {
+      if (e.target === modal) {
+        modal.style.display = "none";
+        video.pause();
+      }
+    });
+  </script>
+
+
+
+
+
+ <!-- 🔹 Puntito -->
+  <div class="punto-brillante2" id="abrirModal2"></div>
+
+  <!-- 🔹 Modal -->
+  <div class="modal2" id="miModal2">
+    <div class="modal2-content">
+      <span class="cerrar2" id="cerrar2">&times;</span>
+      <canvas id="canvas2" width="500" height="400"></canvas>
+      <div class="controles2">
+        <button class="lapiz2" id="lapiz2">Lápiz</button>
+        <button class="borrar2" id="borrador2">Borrador</button>
+        <input type="color" id="colorPicker2" value="#000000">
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const abrir2 = document.getElementById("abrirModal2");
+    const modal2 = document.getElementById("miModal2");
+    const cerrar2 = document.getElementById("cerrar2");
+
+    abrir2.addEventListener("click", () => {
+      modal2.style.display = "flex";
+    });
+
+    cerrar2.addEventListener("click", () => {
+      modal2.style.display = "none";
+    });
+
+    modal2.addEventListener("click", (e) => {
+      if (e.target === modal2) {
+        modal2.style.display = "none";
+      }
+    });
+
+    // 🎨 Dibujo en canvas 2 (fluido + color)
+    const canvas2 = document.getElementById("canvas2");
+    const ctx2 = canvas2.getContext("2d");
+
+    let dibujando2 = false;
+    let modo2 = "lapiz";
+    let color2 = "#000000";
+    let ultimoX = 0, ultimoY = 0;
+
+    canvas2.addEventListener("mousedown", (e) => {
+      dibujando2 = true;
+      const rect = canvas2.getBoundingClientRect();
+      ultimoX = e.clientX - rect.left;
+      ultimoY = e.clientY - rect.top;
+    });
+
+    canvas2.addEventListener("mouseup", () => dibujando2 = false);
+    canvas2.addEventListener("mouseout", () => dibujando2 = false);
+
+    canvas2.addEventListener("mousemove", (e) => {
+      if (!dibujando2) return;
+
+      const rect = canvas2.getBoundingClientRect();
+      const x = e.clientX - rect.left;
+      const y = e.clientY - rect.top;
+
+      if (modo2 === "lapiz") {
+        ctx2.strokeStyle = color2;
+        ctx2.lineWidth = 2;
+        ctx2.lineCap = "round";
+        ctx2.beginPath();
+        ctx2.moveTo(ultimoX, ultimoY);
+        ctx2.lineTo(x, y);
+        ctx2.stroke();
+      } else if (modo2 === "borrador") {
+        ctx2.clearRect(x - 8, y - 8, 16, 16);
+      }
+
+      ultimoX = x;
+      ultimoY = y;
+    });
+
+    document.getElementById("lapiz2").addEventListener("click", () => modo2 = "lapiz");
+    document.getElementById("borrador2").addEventListener("click", () => modo2 = "borrador");
+    document.getElementById("colorPicker2").addEventListener("input", (e) => {
+      color2 = e.target.value;
+    });
+  </script>
+
+
+
+
+
+
+</body>
+

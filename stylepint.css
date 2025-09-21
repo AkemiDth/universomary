@@ -1,0 +1,202 @@
+
+body {
+
+  overflow: hidden;
+  background: url("pintura.png") no-repeat center center fixed;
+  background-size: cover;
+  font-family: 'Georgia', serif;
+  color: rgb(255, 255, 255);
+  
+}   
+
+
+ /* 🔹 Puntito brillante animado */
+    .punto-brillante {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgb(240, 6, 6);
+      box-shadow: 0 0 8px 4px rgba(233, 6, 6, 0.8);
+      position: absolute;
+      top: 40%;
+      left: 53%;
+      animation: brillar 1.5s infinite alternate ease-in-out,
+                 mover 3s infinite alternate ease-in-out;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    @keyframes brillar {
+      from { box-shadow: 0 0 6px 3px rgb(245, 7, 7); }
+      to   { box-shadow: 0 0 14px 6px rgb(226, 4, 4); }
+    }
+
+    @keyframes mover {
+      from { transform: translateY(-3px); }
+      to   { transform: translateY(3px); }
+    }
+
+    /* 🔹 Modal fondo */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+    }
+
+    /* 🔹 Contenedor del video */
+    .modal-content {
+      position: relative;
+      background: #000;
+      padding: 5px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px 10px rgba(0, 183, 255, 0.8); /* efecto glow */
+      overflow: hidden;
+    }
+
+    .modal-content video {
+      width: 100%;
+      height: auto;
+      border-radius: 8px;
+      display: block;
+    }
+
+    /* 🔹 Botón cerrar */
+    .cerrar {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #fff;
+      color: #000;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(255,255,255,0.6);
+    }
+
+    .cerrar:hover {
+      background: red;
+      color: #fff;
+    }
+
+
+
+
+
+
+
+     /* 🔹 Puntito brillante */
+    .punto-brillante2 {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: rgb(250, 34, 34);
+      box-shadow: 0 0 8px 4px rgba(245, 36, 36, 0.8);
+      position: absolute;
+      top: 50%;
+      left: 29%;
+      animation: brillar2 1.5s infinite alternate ease-in-out,
+                 mover2 3s infinite alternate ease-in-out;
+      cursor: pointer;
+      z-index: 2;
+    }
+
+    @keyframes brillar2 {
+      from { box-shadow: 0 0 6px 3px rgba(243, 33, 33, 0.5); }
+      to   { box-shadow: 0 0 14px 6px rgba(253, 35, 35, 0.9); }
+    }
+
+    @keyframes mover2 {
+      from { transform: translateY(-3px); }
+      to   { transform: translateY(3px); }
+    }
+
+    /* 🔹 Modal fondo */
+    .modal2 {
+      display: none;
+      position: fixed;
+      z-index: 20;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+    }
+
+    /* 🔹 Contenedor del canvas */
+    .modal2-content {
+      position: relative;
+      background: #fff;
+      padding: 10px;
+      border-radius: 12px;
+      box-shadow: 0 0 25px 10px rgba(0, 183, 255, 0.8);
+    }
+
+    #canvas2 {
+      background: white;
+      border: 2px solid #000;
+      border-radius: 8px;
+      cursor: crosshair;
+    }
+
+    /* 🔹 Botón cerrar */
+    .cerrar2 {
+      position: absolute;
+      top: -10px;
+      right: -10px;
+      background: #fff;
+      color: #000;
+      font-size: 22px;
+      font-weight: bold;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      cursor: pointer;
+      box-shadow: 0 0 6px rgba(255,255,255,0.6);
+    }
+
+    .cerrar2:hover {
+      background: red;
+      color: #fff;
+    }
+
+    /* 🔹 Controles */
+    .controles2 {
+      margin-top: 10px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .controles2 button, 
+    .controles2 input[type="color"] {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .borrar2 {
+      background: #e74c3c;
+      color: white;
+    }
+
+    .lapiz2 {
+      background: #2ecc71;
+      color: white;
+    }
